@@ -122,6 +122,20 @@ io.on('connection', (socket) => {
         }
     });
 
+    // added as ai said
+
+    socket.on('videoStateChange', ({ roomId, isVideoOff }) => {
+    if (!socket.id || !roomId) {
+        console.error('Invalid video state data');
+        return;
+    }
+
+    socket.to(roomId).emit('videoStateChanged', {
+        userId: socket.id,
+        isVideoOff
+    });
+});
+
     // Handle chat messages
     socket.on('chatMessage', ({ roomId, message }) => {
         const user = users.get(socket.id);

@@ -246,9 +246,9 @@ const VideoChat = () => {
     }
   };
 
-  // Handle room joining
+  // Handle room joining                        
   const joinRoom = async (roomId, username) => {
-    try {
+      try {
       console.log('Attempting to join room:', { roomId, username }); // Debug log
       
       // Get media permissions first
@@ -271,11 +271,11 @@ const VideoChat = () => {
   };
 
   // Initialize WebRTC call
-  const initiateCall = async (userId) => {
+  const initiateCall = async (userId) => {// This function is called when you want to start a video call with another user.
     try {
       console.log('Initiating call with:', userId);
       
-      if (!localStreamRef.current) {
+      if (!localStreamRef.current) {// if ur  camera/microphone stream hasn't been obtained yet,then call getUserMedia()
         console.log('Getting local stream before initiating call');
         localStreamRef.current = await getUserMedia();
       }
@@ -284,14 +284,14 @@ const VideoChat = () => {
       
       // Add all tracks from local stream
       if (localStreamRef.current) {
-        const tracks = localStreamRef.current.getTracks();
+        const tracks = localStreamRef.current.getTracks();// referring to audio and video tracks
         console.log(`Adding ${tracks.length} tracks to peer connection`);
         
         tracks.forEach(track => {
           console.log('Adding track:', track.kind);
           peerConnection.addTrack(track, localStreamRef.current);
         });
-      }
+      }// aftr this ur camera and microphone r attached to the call.
 
       // Create and send offer
       console.log('Creating offer for:', userId);
@@ -301,7 +301,7 @@ const VideoChat = () => {
       });
       
       console.log('Setting local description');
-      await peerConnection.setLocalDescription(offer);
+      await peerConnection.setLocalDescription(offer);// store offer inside browser
       
       console.log('Sending offer to:', userId);
       socket.emit('offer', { 
@@ -318,7 +318,7 @@ const VideoChat = () => {
 
   // Socket event handlers
   useEffect(() => {
-    socket.on('roomCreated', ({ roomId }) => {
+    socket.on('roomCreated', ({ roomId }) => {// run once when component loads
       if (!roomId) {
         console.error('No roomId received');
         return;
@@ -371,7 +371,7 @@ const VideoChat = () => {
 
         const answer = await peerConnection.createAnswer();
         await peerConnection.setLocalDescription(answer);
-        socket.emit('answer', { to: from, answer });
+        socket.emit('answer', { to: from, answer, roomId });
       } catch (error) {
         console.error('Error handling offer:', error);
       }
@@ -687,6 +687,22 @@ const VideoChat = () => {
       });
     }
   }, [localVideoRef.current?.srcObject]);
+
+   //added as ai said
+
+  useEffect(() => {
+  const videoElement = localVideoRef.current;
+  const localStream = localStreamRef.current;
+
+  if (!videoElement || !localStream || videoElement.srcObject === localStream) {
+    return;
+  }
+
+  videoElement.srcObject = localStream;
+  videoElement.play().catch(err => {
+    console.warn('Local video play failed:', err);
+  });
+}, [isJoined, videoError, isVideoOff]);
 
   // Add this useEffect to monitor video track status
   useEffect(() => {

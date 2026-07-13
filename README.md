@@ -41,10 +41,6 @@ Ensure the following are installed:
 ### Installation
 
 1. Clone the repository:
-   ```bash
-   git clone https://github.com/HabibAdavize/Video-Chat-WebRTC.git
-   cd Video-Chat-WebRTC
-   ```
 
 2. Install frontend dependencies:
    ```bash
@@ -130,14 +126,6 @@ Contributions are welcome! To contribute:
    ```
 5. Open a Pull Request.
 
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contact
-
-- **Habib Adavize** - [@HabibAdavize](https://github.com/HabibAdavize)
-- **Project Link**: [Video Chat WebRTC](https://github.com/HabibAdavize/Video-Chat-WebRTC)
 
 ## Acknowledgments
 

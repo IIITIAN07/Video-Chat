@@ -1,8 +1,12 @@
+// This component is also a UI component. 
+// It doesn't connect to Socket.IO or WebRTC. 
+// It simply displays the list of participants based on the data it receives from its parent.
+
 import React from "react";
 import "../styles/ParticipantList.css";
-
-const ParticipantList = ({ participants, activeParticipant, localUser, showParticipants }) => {
-  const getInitials = (name) => {
+                        //The parent component passes these props to the ParticipantList component: participants, activeParticipant, localUser, showParticipants
+const ParticipantList = ({participants,activeParticipant,localUser,showParticipants }) => {
+  const getInitials = (name) => { // it takes name as input from the participant object and returns the initials of the participant's name. It splits the name by space, takes the first letter of each word, joins them together, converts to uppercase, and slices to get the first two letters.
     return name
       .split(" ")
       .map((word) => word[0])
@@ -15,12 +19,11 @@ const ParticipantList = ({ participants, activeParticipant, localUser, showParti
       <h3>Participants ({participants.length})</h3>
       <div className="participants-list">
         {/* participants list */}
-        {participants.map((participant) => (
+        {participants.map((participant) => (// loops through the participants array 
           <div
-            key={participant.id}
-            className={`participant-item ${
-              participant.id === activeParticipant ? "active-speaker" : ""
-            }`}
+            key={participant.id} // each participant gets a unique key 
+            className={`participant-item ${participant.id === activeParticipant ? "active-speaker" : "" }`}// This usually highlights the person who is speaking.
+
           >
             <div className="participant-avatar">
               {getInitials(participant.username)}
